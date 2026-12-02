@@ -194,12 +194,20 @@ function Context.new(render_mode, opts)
   -- self.platform_io.Platform_SetClipboardTextFn = cliboard_callback_set
 
   local dpiscale = lovr.system.getWindowDensity()
+  if dpiscale == 0 then
+    dpiscale = 1
+  end
   self.io.DisplayFramebufferScale.x, self.io.DisplayFramebufferScale.y = dpiscale, dpiscale
 
   if opts.display_size then
     self.w, self.h = unpack(opts.display_size)
-  else
+  elseif lovr.system.isWindowOpen() then
     self.w, self.h = lovr.system.getWindowDimensions()
+  else
+    self.w, self.h = 800, 600
+  end
+  if self.w == 0 or self.h == 0 then
+    self.w, self.h = 800, 600
   end
   self.io.DisplaySize.x, self.io.DisplaySize.y = self.w, self.h
 
@@ -424,7 +432,7 @@ function Context:Draw(pass, tf, opts)
   self:SetupDrawEnv(pass)
 
   local err_cb = function(err)
-    print('[ERROR] Failed to draw ui '..self.name..'.\n'..err..'\n'..debug.traceback())
+    print('[ERROR] Failed to draw ui '..self.name..'.\n'..err..'\n'..debug.traceback('', 2))
   end
   local ok = xpcall(self._DrawImpl, err_cb, self, pass, tf, opts)
 
@@ -465,7 +473,7 @@ function Context:_DrawImpl(pass, tf, opts)
       tf:mul(mat4(vec3(-ox * 0.01, oy * 0.01, 0), vec3(1), nil))
     end
     if opts.viewport_debug then
-      local w, h =vsize.x * 0.01, vsize.y * 0.01
+      local w, h = vsize.x * 0.01, vsize.y * 0.01
       pass:plane(tf * mat4(vec3(w * 0.5, -h * 0.5, 0), vec3(w, h, 1), nil), 'line')
     end
     pass:transform(tf)
