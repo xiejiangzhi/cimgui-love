@@ -231,16 +231,18 @@ ffi.metatype("ImDrawDataBuilder", ImDrawDataBuilder)
 
 local ImDrawList = ImDrawList or {}
 ImDrawList.__index = ImDrawList
-ImDrawList["AddBezierCubic"] = ImDrawList["AddBezierCubic"]  or function(i1, i2, i3, i4, i5, i6, i7, i8)
+ImDrawList["AddBezierCubic"] = ImDrawList["AddBezierCubic"]  or function(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     jit.off(true)
     if i8 == nil then i8 = 0 end
-    local out = C.ImDrawList_AddBezierCubic(i1, i2, i3, i4, i5, i6, i7, i8)
+    if i9 == nil then i9 = 0 end
+    local out = C.ImDrawList_AddBezierCubic(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     return out
 end
-ImDrawList["AddBezierQuadratic"] = ImDrawList["AddBezierQuadratic"]  or function(i1, i2, i3, i4, i5, i6, i7)
+ImDrawList["AddBezierQuadratic"] = ImDrawList["AddBezierQuadratic"]  or function(i1, i2, i3, i4, i5, i6, i7, i8)
     jit.off(true)
     if i7 == nil then i7 = 0 end
-    local out = C.ImDrawList_AddBezierQuadratic(i1, i2, i3, i4, i5, i6, i7)
+    if i8 == nil then i8 = 0 end
+    local out = C.ImDrawList_AddBezierQuadratic(i1, i2, i3, i4, i5, i6, i7, i8)
     return out
 end
 ImDrawList["AddCallback"] = ImDrawList["AddCallback"]  or function(i1, i2, i3, i4)
@@ -254,11 +256,12 @@ ImDrawList["AddCallback"] = ImDrawList["AddCallback"]  or function(i1, i2, i3, i
     local out = C.ImDrawList_AddCallback(i1, i2, i3, i4)
     return out
 end
-ImDrawList["AddCircle"] = ImDrawList["AddCircle"]  or function(i1, i2, i3, i4, i5, i6)
+ImDrawList["AddCircle"] = ImDrawList["AddCircle"]  or function(i1, i2, i3, i4, i5, i6, i7)
     jit.off(true)
     if i5 == nil then i5 = 0 end
     if i6 == nil then i6 = 1.0 end
-    local out = C.ImDrawList_AddCircle(i1, i2, i3, i4, i5, i6)
+    if i7 == nil then i7 = 0 end
+    local out = C.ImDrawList_AddCircle(i1, i2, i3, i4, i5, i6, i7)
     return out
 end
 ImDrawList["AddCircleFilled"] = ImDrawList["AddCircleFilled"]  or function(i1, i2, i3, i4, i5)
@@ -272,9 +275,10 @@ ImDrawList["AddConcavePolyFilled"] = ImDrawList["AddConcavePolyFilled"]  or func
     local out = C.ImDrawList_AddConcavePolyFilled(i1, i2, i3, i4)
     return out
 end
-ImDrawList["AddConvexPolyFilled"] = ImDrawList["AddConvexPolyFilled"]  or function(i1, i2, i3, i4)
+ImDrawList["AddConvexPolyFilled"] = ImDrawList["AddConvexPolyFilled"]  or function(i1, i2, i3, i4, i5)
     jit.off(true)
-    local out = C.ImDrawList_AddConvexPolyFilled(i1, i2, i3, i4)
+    if i5 == nil then i5 = 0 end
+    local out = C.ImDrawList_AddConvexPolyFilled(i1, i2, i3, i4, i5)
     return out
 end
 ImDrawList["AddDrawCmd"] = ImDrawList["AddDrawCmd"]  or function(i1)
@@ -282,12 +286,13 @@ ImDrawList["AddDrawCmd"] = ImDrawList["AddDrawCmd"]  or function(i1)
     local out = C.ImDrawList_AddDrawCmd(i1)
     return out
 end
-ImDrawList["AddEllipse"] = ImDrawList["AddEllipse"]  or function(i1, i2, i3, i4, i5, i6, i7)
+ImDrawList["AddEllipse"] = ImDrawList["AddEllipse"]  or function(i1, i2, i3, i4, i5, i6, i7, i8)
     jit.off(true)
     if i5 == nil then i5 = 0.0 end
     if i6 == nil then i6 = 0 end
     if i7 == nil then i7 = 1.0 end
-    local out = C.ImDrawList_AddEllipse(i1, i2, i3, i4, i5, i6, i7)
+    if i8 == nil then i8 = 0 end
+    local out = C.ImDrawList_AddEllipse(i1, i2, i3, i4, i5, i6, i7, i8)
     return out
 end
 ImDrawList["AddEllipseFilled"] = ImDrawList["AddEllipseFilled"]  or function(i1, i2, i3, i4, i5, i6)
@@ -330,28 +335,32 @@ ImDrawList["AddImageRounded"] = ImDrawList["AddImageRounded"]  or function(i1, i
     local out = C.ImDrawList_AddImageRounded(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     return out
 end
-ImDrawList["AddLine"] = ImDrawList["AddLine"]  or function(i1, i2, i3, i4, i5)
+ImDrawList["AddLine"] = ImDrawList["AddLine"]  or function(i1, i2, i3, i4, i5, i6)
     jit.off(true)
     if i5 == nil then i5 = 1.0 end
-    local out = C.ImDrawList_AddLine(i1, i2, i3, i4, i5)
+    if i6 == nil then i6 = 0 end
+    local out = C.ImDrawList_AddLine(i1, i2, i3, i4, i5, i6)
     return out
 end
-ImDrawList["AddLineH"] = ImDrawList["AddLineH"]  or function(i1, i2, i3, i4, i5, i6)
+ImDrawList["AddLineH"] = ImDrawList["AddLineH"]  or function(i1, i2, i3, i4, i5, i6, i7)
     jit.off(true)
     if i6 == nil then i6 = 1.0 end
-    local out = C.ImDrawList_AddLineH(i1, i2, i3, i4, i5, i6)
+    if i7 == nil then i7 = 0 end
+    local out = C.ImDrawList_AddLineH(i1, i2, i3, i4, i5, i6, i7)
     return out
 end
-ImDrawList["AddLineV"] = ImDrawList["AddLineV"]  or function(i1, i2, i3, i4, i5, i6)
+ImDrawList["AddLineV"] = ImDrawList["AddLineV"]  or function(i1, i2, i3, i4, i5, i6, i7)
     jit.off(true)
     if i6 == nil then i6 = 1.0 end
-    local out = C.ImDrawList_AddLineV(i1, i2, i3, i4, i5, i6)
+    if i7 == nil then i7 = 0 end
+    local out = C.ImDrawList_AddLineV(i1, i2, i3, i4, i5, i6, i7)
     return out
 end
-ImDrawList["AddNgon"] = ImDrawList["AddNgon"]  or function(i1, i2, i3, i4, i5, i6)
+ImDrawList["AddNgon"] = ImDrawList["AddNgon"]  or function(i1, i2, i3, i4, i5, i6, i7)
     jit.off(true)
     if i6 == nil then i6 = 1.0 end
-    local out = C.ImDrawList_AddNgon(i1, i2, i3, i4, i5, i6)
+    if i7 == nil then i7 = 0 end
+    local out = C.ImDrawList_AddNgon(i1, i2, i3, i4, i5, i6, i7)
     return out
 end
 ImDrawList["AddNgonFilled"] = ImDrawList["AddNgonFilled"]  or function(i1, i2, i3, i4, i5)
@@ -365,10 +374,11 @@ ImDrawList["AddPolyline"] = ImDrawList["AddPolyline"]  or function(i1, i2, i3, i
     local out = C.ImDrawList_AddPolyline(i1, i2, i3, i4, i5, i6)
     return out
 end
-ImDrawList["AddQuad"] = ImDrawList["AddQuad"]  or function(i1, i2, i3, i4, i5, i6, i7)
+ImDrawList["AddQuad"] = ImDrawList["AddQuad"]  or function(i1, i2, i3, i4, i5, i6, i7, i8)
     jit.off(true)
     if i7 == nil then i7 = 1.0 end
-    local out = C.ImDrawList_AddQuad(i1, i2, i3, i4, i5, i6, i7)
+    if i8 == nil then i8 = 0 end
+    local out = C.ImDrawList_AddQuad(i1, i2, i3, i4, i5, i6, i7, i8)
     return out
 end
 ImDrawList["AddQuadFilled"] = ImDrawList["AddQuadFilled"]  or function(i1, i2, i3, i4, i5, i6)
@@ -407,10 +417,11 @@ ImDrawList["AddText_FontPtr"] = ImDrawList["AddText_FontPtr"]  or function(i1, i
     local out = C.ImDrawList_AddText_FontPtr(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     return out
 end
-ImDrawList["AddTriangle"] = ImDrawList["AddTriangle"]  or function(i1, i2, i3, i4, i5, i6)
+ImDrawList["AddTriangle"] = ImDrawList["AddTriangle"]  or function(i1, i2, i3, i4, i5, i6, i7)
     jit.off(true)
     if i6 == nil then i6 = 1.0 end
-    local out = C.ImDrawList_AddTriangle(i1, i2, i3, i4, i5, i6)
+    if i7 == nil then i7 = 0 end
+    local out = C.ImDrawList_AddTriangle(i1, i2, i3, i4, i5, i6, i7)
     return out
 end
 ImDrawList["AddTriangleFilled"] = ImDrawList["AddTriangleFilled"]  or function(i1, i2, i3, i4, i5)
@@ -487,9 +498,10 @@ ImDrawList["PathFillConcave"] = ImDrawList["PathFillConcave"]  or function(i1, i
     local out = C.ImDrawList_PathFillConcave(i1, i2)
     return out
 end
-ImDrawList["PathFillConvex"] = ImDrawList["PathFillConvex"]  or function(i1, i2)
+ImDrawList["PathFillConvex"] = ImDrawList["PathFillConvex"]  or function(i1, i2, i3)
     jit.off(true)
-    local out = C.ImDrawList_PathFillConvex(i1, i2)
+    if i3 == nil then i3 = 0 end
+    local out = C.ImDrawList_PathFillConvex(i1, i2, i3)
     return out
 end
 ImDrawList["PathLineTo"] = ImDrawList["PathLineTo"]  or function(i1, i2)
@@ -519,6 +531,11 @@ end
 ImDrawList["PopClipRect"] = ImDrawList["PopClipRect"]  or function(i1)
     jit.off(true)
     local out = C.ImDrawList_PopClipRect(i1)
+    return out
+end
+ImDrawList["PopDrawFlag"] = ImDrawList["PopDrawFlag"]  or function(i1)
+    jit.off(true)
+    local out = C.ImDrawList_PopDrawFlag(i1)
     return out
 end
 ImDrawList["PopTexture"] = ImDrawList["PopTexture"]  or function(i1)
@@ -577,6 +594,11 @@ ImDrawList["PushClipRectFullScreen"] = ImDrawList["PushClipRectFullScreen"]  or 
     local out = C.ImDrawList_PushClipRectFullScreen(i1)
     return out
 end
+ImDrawList["PushDrawFlag"] = ImDrawList["PushDrawFlag"]  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.ImDrawList_PushDrawFlag(i1, i2, i3)
+    return out
+end
 ImDrawList["PushTexture"] = ImDrawList["PushTexture"]  or function(i1, i2)
     jit.off(true)
     if type(i2) ~= 'cdata' then
@@ -585,9 +607,39 @@ ImDrawList["PushTexture"] = ImDrawList["PushTexture"]  or function(i1, i2)
     local out = C.ImDrawList_PushTexture(i1, i2)
     return out
 end
+ImDrawList["_AddLine"] = ImDrawList["_AddLine"]  or function(i1, i2, i3, i4, i5, i6)
+    jit.off(true)
+    local out = C.ImDrawList__AddLine(i1, i2, i3, i4, i5, i6)
+    return out
+end
+ImDrawList["_AddPolyline"] = ImDrawList["_AddPolyline"]  or function(i1, i2, i3, i4, i5, i6, i7)
+    jit.off(true)
+    local out = C.ImDrawList__AddPolyline(i1, i2, i3, i4, i5, i6, i7)
+    return out
+end
+ImDrawList["_AddRectBaked"] = ImDrawList["_AddRectBaked"]  or function(i1, i2, i3, i4, i5, i6, i7, i8)
+    jit.off(true)
+    local out = C.ImDrawList__AddRectBaked(i1, i2, i3, i4, i5, i6, i7, i8)
+    return out
+end
+ImDrawList["_AddRectFilledBaked"] = ImDrawList["_AddRectFilledBaked"]  or function(i1, i2, i3, i4, i5, i6, i7)
+    jit.off(true)
+    local out = C.ImDrawList__AddRectFilledBaked(i1, i2, i3, i4, i5, i6, i7)
+    return out
+end
+ImDrawList["_AddRectTinyRounding"] = ImDrawList["_AddRectTinyRounding"]  or function(i1, i2, i3, i4, i5, i6, i7)
+    jit.off(true)
+    local out = C.ImDrawList__AddRectTinyRounding(i1, i2, i3, i4, i5, i6, i7)
+    return out
+end
 ImDrawList["_CalcCircleAutoSegmentCount"] = ImDrawList["_CalcCircleAutoSegmentCount"]  or function(i1, i2)
     jit.off(true)
     local out = C.ImDrawList__CalcCircleAutoSegmentCount(i1, i2)
+    return out
+end
+ImDrawList["_CalculateCenterBiasedOffset"] = ImDrawList["_CalculateCenterBiasedOffset"]  or function(i1, i2)
+    jit.off(true)
+    local out = C.ImDrawList__CalculateCenterBiasedOffset(i1, i2)
     return out
 end
 ImDrawList["_ClearFreeMemory"] = ImDrawList["_ClearFreeMemory"]  or function(i1)
@@ -630,9 +682,22 @@ ImDrawList["_ResetForNewFrame"] = ImDrawList["_ResetForNewFrame"]  or function(i
     local out = C.ImDrawList__ResetForNewFrame(i1)
     return out
 end
+ImDrawList["_SelectLineTexture"] = ImDrawList["_SelectLineTexture"]  or function(i1, i2, i3)
+    jit.off(true)
+    local o1 = M.ImVec2_Nil()
+    local o2 = M.ImVec2_Nil()
+    local o3 = ffi.new("float[1]")
+    local out = C.ImDrawList__SelectLineTexture(i1, i2, o1, o2, o3, i3)
+    return o1, o2, o3[0], out
+end
 ImDrawList["_SetDrawListSharedData"] = ImDrawList["_SetDrawListSharedData"]  or function(i1, i2)
     jit.off(true)
     local out = C.ImDrawList__SetDrawListSharedData(i1, i2)
+    return out
+end
+ImDrawList["_SetPixelDensity"] = ImDrawList["_SetPixelDensity"]  or function(i1, i2)
+    jit.off(true)
+    local out = C.ImDrawList__SetPixelDensity(i1, i2)
     return out
 end
 ImDrawList["_SetTexture"] = ImDrawList["_SetTexture"]  or function(i1, i2)
@@ -714,9 +779,14 @@ ffi.metatype("ImDrawListSplitter", ImDrawListSplitter)
 
 local ImFont = ImFont or {}
 ImFont.__index = ImFont
-ImFont["AddRemapChar"] = ImFont["AddRemapChar"]  or function(i1, i2, i3)
+ImFont["AddRemapCodepoint"] = ImFont["AddRemapCodepoint"]  or function(i1, i2, i3)
     jit.off(true)
-    local out = C.ImFont_AddRemapChar(i1, i2, i3)
+    local out = C.ImFont_AddRemapCodepoint(i1, i2, i3)
+    return out
+end
+ImFont["AddRemapCodepointToGlyphIndex"] = ImFont["AddRemapCodepointToGlyphIndex"]  or function(i1, i2, i3, i4)
+    jit.off(true)
+    local out = C.ImFont_AddRemapCodepointToGlyphIndex(i1, i2, i3, i4)
     return out
 end
 ImFont["CalcTextSizeA"] = ImFont["CalcTextSizeA"]  or function(i1, i2, i3, i4, i5, i6, i7)
@@ -1671,6 +1741,36 @@ setmetatable(ImGuiOnceUponAFrame, mt)
 M.ImGuiOnceUponAFrame = ImGuiOnceUponAFrame
 ffi.metatype("ImGuiOnceUponAFrame", ImGuiOnceUponAFrame)
 
+local ImGuiPackedDate = ImGuiPackedDate or {}
+ImGuiPackedDate.__index = ImGuiPackedDate
+ImGuiPackedDate["IsValid"] = ImGuiPackedDate["IsValid"]  or function(i1)
+    jit.off(true)
+    local out = C.ImGuiPackedDate_IsValid(i1)
+    return out
+end
+ImGuiPackedDate["SubtractMonths"] = ImGuiPackedDate["SubtractMonths"]  or function(i1, i2)
+    jit.off(true)
+    local out = C.ImGuiPackedDate_SubtractMonths(i1, i2)
+    return out
+end
+ImGuiPackedDate["Unpack"] = ImGuiPackedDate["Unpack"]  or function(i1)
+    jit.off(true)
+    local out = C.ImGuiPackedDate_Unpack(i1)
+    return out
+end
+M.ImGuiPackedDate_Nil = M.ImGuiPackedDate_Nil  or function()
+    jit.off(true)
+    local p = C.ImGuiPackedDate_ImGuiPackedDate_Nil()
+    return ffi.gc(p[0], C.ImGuiPackedDate_destroy)
+end
+M.ImGuiPackedDate_Int = M.ImGuiPackedDate_Int  or function(i1)
+    jit.off(true)
+    local p = C.ImGuiPackedDate_ImGuiPackedDate_Int(i1)
+    return ffi.gc(p[0], C.ImGuiPackedDate_destroy)
+end
+M.ImGuiPackedDate = ImGuiPackedDate
+ffi.metatype("ImGuiPackedDate", ImGuiPackedDate)
+
 local ImGuiPayload = ImGuiPayload or {}
 ImGuiPayload.__index = ImGuiPayload
 ImGuiPayload["Clear"] = ImGuiPayload["Clear"]  or function(i1)
@@ -2143,6 +2243,11 @@ ImGuiTextBuffer["appendf"] = ImGuiTextBuffer["appendf"]  or function(i1, i2, ...
     local out = C.ImGuiTextBuffer_appendf(i1, i2, ...)
     return out
 end
+ImGuiTextBuffer["appendf0"] = ImGuiTextBuffer["appendf0"]  or function(i1, i2)
+    jit.off(true)
+    local out = C.ImGuiTextBuffer_appendf0(i1, i2)
+    return out
+end
 ImGuiTextBuffer["begin"] = ImGuiTextBuffer["begin"]  or function(i1)
     jit.off(true)
     local out = C.ImGuiTextBuffer_begin(i1)
@@ -2206,11 +2311,17 @@ ImGuiTextFilter["Clear"] = ImGuiTextFilter["Clear"]  or function(i1)
     local out = C.ImGuiTextFilter_Clear(i1)
     return out
 end
-ImGuiTextFilter["Draw"] = ImGuiTextFilter["Draw"]  or function(i1, i2, i3)
+ImGuiTextFilter["Draw"] = ImGuiTextFilter["Draw"]  or function(i1, i2)
     jit.off(true)
-    if i2 == nil then i2 = "Filter(inc,-exc)" end
-    if i3 == nil then i3 = 0.0 end
-    local out = C.ImGuiTextFilter_Draw(i1, i2, i3)
+    if i2 == nil then i2 = "Filter" end
+    local out = C.ImGuiTextFilter_Draw(i1, i2)
+    return out
+end
+ImGuiTextFilter["DrawWithHint"] = ImGuiTextFilter["DrawWithHint"]  or function(i1, i2, i3)
+    jit.off(true)
+    if i2 == nil then i2 = "Filter" end
+    if i3 == nil then i3 = "incl -excl" end
+    local out = C.ImGuiTextFilter_DrawWithHint(i1, i2, i3)
     return out
 end
 ImGuiTextFilter["IsActive"] = ImGuiTextFilter["IsActive"]  or function(i1)
@@ -2232,6 +2343,18 @@ end
 setmetatable(ImGuiTextFilter, mt)
 M.ImGuiTextFilter = ImGuiTextFilter
 ffi.metatype("ImGuiTextFilter", ImGuiTextFilter)
+
+local ImGuiTextFilterItem = ImGuiTextFilterItem or {}
+ImGuiTextFilterItem.__index = ImGuiTextFilterItem
+local mt = getmetatable(ImGuiTextFilterItem) or {}
+mt.__call = mt.__call or function(self, i1, i2)
+    jit.off(true)
+    local p = C.ImGuiTextFilterItem_ImGuiTextFilterItem(i1, i2)
+    return ffi.gc(p[0], C.ImGuiTextFilterItem_destroy)
+end
+setmetatable(ImGuiTextFilterItem, mt)
+M.ImGuiTextFilterItem = ImGuiTextFilterItem
+ffi.metatype("ImGuiTextFilterItem", ImGuiTextFilterItem)
 
 local ImGuiTextIndex = ImGuiTextIndex or {}
 ImGuiTextIndex.__index = ImGuiTextIndex
@@ -2262,31 +2385,6 @@ ImGuiTextIndex["size"] = ImGuiTextIndex["size"]  or function(i1)
 end
 M.ImGuiTextIndex = ImGuiTextIndex
 ffi.metatype("ImGuiTextIndex", ImGuiTextIndex)
-
-local ImGuiTextRange = ImGuiTextRange or {}
-ImGuiTextRange.__index = ImGuiTextRange
-ImGuiTextRange["empty"] = ImGuiTextRange["empty"]  or function(i1)
-    jit.off(true)
-    local out = C.ImGuiTextRange_empty(i1)
-    return out
-end
-ImGuiTextRange["split"] = ImGuiTextRange["split"]  or function(i1, i2, i3)
-    jit.off(true)
-    local out = C.ImGuiTextRange_split(i1, i2, i3)
-    return out
-end
-M.ImGuiTextRange_Nil = M.ImGuiTextRange_Nil  or function()
-    jit.off(true)
-    local p = C.ImGuiTextRange_ImGuiTextRange_Nil()
-    return ffi.gc(p[0], C.ImGuiTextRange_destroy)
-end
-M.ImGuiTextRange_Str = M.ImGuiTextRange_Str  or function(i1, i2)
-    jit.off(true)
-    local p = C.ImGuiTextRange_ImGuiTextRange_Str(i1, i2)
-    return ffi.gc(p[0], C.ImGuiTextRange_destroy)
-end
-M.ImGuiTextRange = ImGuiTextRange
-ffi.metatype("ImGuiTextRange", ImGuiTextRange)
 
 local ImGuiTypingSelectState = ImGuiTypingSelectState or {}
 ImGuiTypingSelectState.__index = ImGuiTypingSelectState
@@ -2553,6 +2651,11 @@ end
 ImRect["Overlaps"] = ImRect["Overlaps"]  or function(i1, i2)
     jit.off(true)
     local out = C.ImRect_Overlaps(i1, i2)
+    return out
+end
+ImRect["ShrinkClamp"] = ImRect["ShrinkClamp"]  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.ImRect_ShrinkClamp(i1, i2, i3)
     return out
 end
 ImRect["ToVec4"] = ImRect["ToVec4"]  or function(i1)
@@ -3076,6 +3179,11 @@ M.BulletText = M.BulletText  or function(i1, ...)
     local out = C.igBulletText(i1, ...)
     return out
 end
+M.BulletText0 = M.BulletText0  or function(i1)
+    jit.off(true)
+    local out = C.igBulletText0(i1)
+    return out
+end
 M.Button = M.Button  or function(i1, i2)
     jit.off(true)
     if i2 == nil then i2 = M.ImVec2_Float(0, 0) end
@@ -3167,6 +3275,11 @@ end
 M.CheckboxFlags_U64Ptr = M.CheckboxFlags_U64Ptr  or function(i1, i2, i3)
     jit.off(true)
     local out = C.igCheckboxFlags_U64Ptr(i1, i2, i3)
+    return out
+end
+M.CleanupIniSettings = M.CleanupIniSettings  or function(i1)
+    jit.off(true)
+    local out = C.igCleanupIniSettings(i1)
     return out
 end
 M.ClearActiveID = M.ClearActiveID  or function()
@@ -3451,6 +3564,11 @@ M.DebugLog = M.DebugLog  or function(i1, ...)
     local out = C.igDebugLog(i1, ...)
     return out
 end
+M.DebugLog0 = M.DebugLog0  or function(i1)
+    jit.off(true)
+    local out = C.igDebugLog0(i1)
+    return out
+end
 M.DebugNodeColumns = M.DebugNodeColumns  or function(i1)
     jit.off(true)
     local out = C.igDebugNodeColumns(i1)
@@ -3506,9 +3624,9 @@ M.DebugNodeTable = M.DebugNodeTable  or function(i1)
     local out = C.igDebugNodeTable(i1)
     return out
 end
-M.DebugNodeTableSettings = M.DebugNodeTableSettings  or function(i1)
+M.DebugNodeTableSettings = M.DebugNodeTableSettings  or function(i1, i2)
     jit.off(true)
-    local out = C.igDebugNodeTableSettings(i1)
+    local out = C.igDebugNodeTableSettings(i1, i2)
     return out
 end
 M.DebugNodeTexture = M.DebugNodeTexture  or function(i1, i2, i3)
@@ -3890,6 +4008,12 @@ M.FindHoveredWindowEx = M.FindHoveredWindowEx  or function(i1, i2, i3, i4)
     local out = C.igFindHoveredWindowEx(i1, i2, i3, i4)
     return out
 end
+M.FindLatestInputEvent = M.FindLatestInputEvent  or function(i1, i2, i3)
+    jit.off(true)
+    if i3 == nil then i3 = -1 end
+    local out = C.igFindLatestInputEvent(i1, i2, i3)
+    return out
+end
 M.FindOrCreateColumns = M.FindOrCreateColumns  or function(i1, i2)
     jit.off(true)
     local out = C.igFindOrCreateColumns(i1, i2)
@@ -4145,11 +4269,6 @@ M.GetFontBaked = M.GetFontBaked  or function()
     local out = C.igGetFontBaked()
     return out
 end
-M.GetFontRasterizerDensity = M.GetFontRasterizerDensity  or function()
-    jit.off(true)
-    local out = C.igGetFontRasterizerDensity()
-    return out
-end
 M.GetFontSize = M.GetFontSize  or function()
     jit.off(true)
     local out = C.igGetFontSize()
@@ -4238,6 +4357,13 @@ end
 M.GetInputTextState = M.GetInputTextState  or function(i1)
     jit.off(true)
     local out = C.igGetInputTextState(i1)
+    return out
+end
+M.GetItemClickedCountWithSingleClickDelay = M.GetItemClickedCountWithSingleClickDelay  or function(i1, i2)
+    jit.off(true)
+    if i1 == nil then i1 = 0 end
+    if i2 == nil then i2 = -1.0 end
+    local out = C.igGetItemClickedCountWithSingleClickDelay(i1, i2)
     return out
 end
 M.GetItemFlags = M.GetItemFlags  or function()
@@ -4355,6 +4481,11 @@ end
 M.GetNavTweakPressedAmount = M.GetNavTweakPressedAmount  or function(i1)
     jit.off(true)
     local out = C.igGetNavTweakPressedAmount(i1)
+    return out
+end
+M.GetPixelDensity = M.GetPixelDensity  or function()
+    jit.off(true)
+    local out = C.igGetPixelDensity()
     return out
 end
 M.GetPlatformIO_Nil = M.GetPlatformIO_Nil  or function()
@@ -4597,6 +4728,11 @@ M.ImBitArrayTestBit = M.ImBitArrayTestBit  or function(i1, i2)
     local out = C.igImBitArrayTestBit(i1, i2)
     return out
 end
+M.ImCeilFast = M.ImCeilFast  or function(i1)
+    jit.off(true)
+    local out = C.igImCeilFast(i1)
+    return out
+end
 M.ImCharIsBlankA = M.ImCharIsBlankA  or function(i1)
     jit.off(true)
     local out = C.igImCharIsBlankA(i1)
@@ -4612,9 +4748,19 @@ M.ImCharIsXdigitA = M.ImCharIsXdigitA  or function(i1)
     local out = C.igImCharIsXdigitA(i1)
     return out
 end
-M.ImClamp = M.ImClamp  or function(i1, i2, i3)
+M.ImClamp_Int = M.ImClamp_Int  or function(i1, i2, i3)
     jit.off(true)
-    local out = C.igImClamp(i1, i2, i3)
+    local out = C.igImClamp_Int(i1, i2, i3)
+    return out
+end
+M.ImClamp_Float = M.ImClamp_Float  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igImClamp_Float(i1, i2, i3)
+    return out
+end
+M.ImClamp_Vec2 = M.ImClamp_Vec2  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igImClamp_Vec2(i1, i2, i3)
     return out
 end
 M.ImCountSetBits = M.ImCountSetBits  or function(i1)
@@ -4838,6 +4984,11 @@ M.ImFontAtlasGetMouseCursorTexData = M.ImFontAtlasGetMouseCursorTexData  or func
     local out = C.igImFontAtlasGetMouseCursorTexData(i1, i2, o1, o2, i3, i4)
     return o1, o2, out
 end
+M.ImFontAtlasHeuristicShouldUseDefaultVectorFont = M.ImFontAtlasHeuristicShouldUseDefaultVectorFont  or function(i1)
+    jit.off(true)
+    local out = C.igImFontAtlasHeuristicShouldUseDefaultVectorFont(i1)
+    return out
+end
 M.ImFontAtlasPackAddRect = M.ImFontAtlasPackAddRect  or function(i1, i2, i3, i4)
     jit.off(true)
     local out = C.igImFontAtlasPackAddRect(i1, i2, i3, i4)
@@ -4966,6 +5117,11 @@ M.ImFontAtlasUpdateNewFrame = M.ImFontAtlasUpdateNewFrame  or function(i1, i2, i
     local out = C.igImFontAtlasUpdateNewFrame(i1, i2, i3)
     return out
 end
+M.ImFontBaked_BuildLoadGlyphAdvanceX = M.ImFontBaked_BuildLoadGlyphAdvanceX  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImFontBaked_BuildLoadGlyphAdvanceX(i1, i2)
+    return out
+end
 M.ImFontCalcTextSizeEx = M.ImFontCalcTextSizeEx  or function(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     jit.off(true)
     local o1 = M.ImVec2_Nil()
@@ -4983,9 +5139,19 @@ M.ImFormatString = M.ImFormatString  or function(i1, i2, i3, ...)
     local out = C.igImFormatString(i1, i2, i3, ...)
     return out
 end
+M.ImFormatString0 = M.ImFormatString0  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igImFormatString0(i1, i2, i3)
+    return out
+end
 M.ImFormatStringToTempBuffer = M.ImFormatStringToTempBuffer  or function(i1, i2, i3, ...)
     jit.off(true)
     local out = C.igImFormatStringToTempBuffer(i1, i2, i3, ...)
+    return out
+end
+M.ImFormatStringToTempBuffer0 = M.ImFormatStringToTempBuffer0  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igImFormatStringToTempBuffer0(i1, i2, i3)
     return out
 end
 M.ImHashData = M.ImHashData  or function(i1, i2, i3)
@@ -5024,6 +5190,16 @@ end
 M.ImIsPowerOfTwo_U64 = M.ImIsPowerOfTwo_U64  or function(i1)
     jit.off(true)
     local out = C.igImIsPowerOfTwo_U64(i1)
+    return out
+end
+M.ImIsTruncated = M.ImIsTruncated  or function(i1)
+    jit.off(true)
+    local out = C.igImIsTruncated(i1)
+    return out
+end
+M.ImIsTruncated4 = M.ImIsTruncated4  or function(i1, i2, i3, i4)
+    jit.off(true)
+    local out = C.igImIsTruncated4(i1, i2, i3, i4)
     return out
 end
 M.ImLengthSqr_Vec2 = M.ImLengthSqr_Vec2  or function(i1)
@@ -5081,9 +5257,19 @@ M.ImLowerBound = M.ImLowerBound  or function(i1, i2, i3)
     local out = C.igImLowerBound(i1, i2, i3)
     return out
 end
-M.ImMax = M.ImMax  or function(i1, i2)
+M.ImMax_Int = M.ImMax_Int  or function(i1, i2)
     jit.off(true)
-    local out = C.igImMax(i1, i2)
+    local out = C.igImMax_Int(i1, i2)
+    return out
+end
+M.ImMax_Float = M.ImMax_Float  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImMax_Float(i1, i2)
+    return out
+end
+M.ImMax_Vec2 = M.ImMax_Vec2  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImMax_Vec2(i1, i2)
     return out
 end
 M.ImMemdup = M.ImMemdup  or function(i1, i2)
@@ -5091,9 +5277,29 @@ M.ImMemdup = M.ImMemdup  or function(i1, i2)
     local out = C.igImMemdup(i1, i2)
     return out
 end
-M.ImMin = M.ImMin  or function(i1, i2)
+M.ImMin_Int = M.ImMin_Int  or function(i1, i2)
     jit.off(true)
-    local out = C.igImMin(i1, i2)
+    local out = C.igImMin_Int(i1, i2)
+    return out
+end
+M.ImMin_Float = M.ImMin_Float  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImMin_Float(i1, i2)
+    return out
+end
+M.ImMin_Vec2 = M.ImMin_Vec2  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImMin_Vec2(i1, i2)
+    return out
+end
+M.ImMod_Float = M.ImMod_Float  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImMod_Float(i1, i2)
+    return out
+end
+M.ImMod_double = M.ImMod_double  or function(i1, i2)
+    jit.off(true)
+    local out = C.igImMod_double(i1, i2)
     return out
 end
 M.ImModPositive = M.ImModPositive  or function(i1, i2)
@@ -5156,9 +5362,29 @@ M.ImRotate = M.ImRotate  or function(i1, i2, i3)
     local out = C.igImRotate(i1, i2, i3)
     return out
 end
-M.ImRound64 = M.ImRound64  or function(i1)
+M.ImRoundPositive = M.ImRoundPositive  or function(i1)
     jit.off(true)
-    local out = C.igImRound64(i1)
+    local out = C.igImRoundPositive(i1)
+    return out
+end
+M.ImRoundPositive64 = M.ImRoundPositive64  or function(i1)
+    jit.off(true)
+    local out = C.igImRoundPositive64(i1)
+    return out
+end
+M.ImRoundSigned_Float = M.ImRoundSigned_Float  or function(i1)
+    jit.off(true)
+    local out = C.igImRoundSigned_Float(i1)
+    return out
+end
+M.ImRoundSigned_Vec2 = M.ImRoundSigned_Vec2  or function(i1)
+    jit.off(true)
+    local out = C.igImRoundSigned_Vec2(i1)
+    return out
+end
+M.ImRoundSigned64 = M.ImRoundSigned64  or function(i1)
+    jit.off(true)
+    local out = C.igImRoundSigned64(i1)
     return out
 end
 M.ImRsqrt_Float = M.ImRsqrt_Float  or function(i1)
@@ -5169,6 +5395,11 @@ end
 M.ImRsqrt_double = M.ImRsqrt_double  or function(i1)
     jit.off(true)
     local out = C.igImRsqrt_double(i1)
+    return out
+end
+M.ImRsqrtPrecise = M.ImRsqrtPrecise  or function(i1)
+    jit.off(true)
+    local out = C.igImRsqrtPrecise(i1)
     return out
 end
 M.ImSaturate = M.ImSaturate  or function(i1)
@@ -5340,6 +5571,11 @@ end
 M.ImTextureDataQueueUpload = M.ImTextureDataQueueUpload  or function(i1, i2, i3, i4, i5)
     jit.off(true)
     local out = C.igImTextureDataQueueUpload(i1, i2, i3, i4, i5)
+    return out
+end
+M.ImTextureDataUpdateNewFrame = M.ImTextureDataUpdateNewFrame  or function(i1)
+    jit.off(true)
+    local out = C.igImTextureDataUpdateNewFrame(i1)
     return out
 end
 M.ImToUpper = M.ImToUpper  or function(i1)
@@ -5647,6 +5883,11 @@ M.IsItemDeactivatedAfterEdit = M.IsItemDeactivatedAfterEdit  or function()
     local out = C.igIsItemDeactivatedAfterEdit()
     return out
 end
+M.IsItemDisabled = M.IsItemDisabled  or function()
+    jit.off(true)
+    local out = C.igIsItemDisabled()
+    return out
+end
 M.IsItemEdited = M.IsItemEdited  or function()
     jit.off(true)
     local out = C.igIsItemEdited()
@@ -5808,6 +6049,7 @@ M.IsMouseReleased_ID = M.IsMouseReleased_ID  or function(i1, i2)
 end
 M.IsMouseReleasedWithDelay = M.IsMouseReleasedWithDelay  or function(i1, i2)
     jit.off(true)
+    if i2 == nil then i2 = -1. end
     local out = C.igIsMouseReleasedWithDelay(i1, i2)
     return out
 end
@@ -5938,6 +6180,11 @@ M.LabelText = M.LabelText  or function(i1, i2, ...)
     local out = C.igLabelText(i1, i2, ...)
     return out
 end
+M.LabelText0 = M.LabelText0  or function(i1, i2)
+    jit.off(true)
+    local out = C.igLabelText0(i1, i2)
+    return out
+end
 M.ListBox_Str_arr = M.ListBox_Str_arr  or function(i1, i2, i3, i4, i5)
     jit.off(true)
     if i5 == nil then i5 = -1 end
@@ -5999,6 +6246,11 @@ end
 M.LogText = M.LogText  or function(i1, ...)
     jit.off(true)
     local out = C.igLogText(i1, ...)
+    return out
+end
+M.LogText0 = M.LogText0  or function(i1)
+    jit.off(true)
+    local out = C.igLogText0(i1)
     return out
 end
 M.LogToBuffer = M.LogToBuffer  or function(i1)
@@ -6085,9 +6337,10 @@ M.MultiSelectAddSetRange = M.MultiSelectAddSetRange  or function(i1, i2, i3, i4,
     local out = C.igMultiSelectAddSetRange(i1, i2, i3, i4, i5)
     return out
 end
-M.MultiSelectItemFooter = M.MultiSelectItemFooter  or function(i1, i2, i3)
+M.MultiSelectItemFooter = M.MultiSelectItemFooter  or function(i1, i2, i3, i4)
     jit.off(true)
-    local out = C.igMultiSelectItemFooter(i1, i2, i3)
+    if i4 == nil then i4 = 0 end
+    local out = C.igMultiSelectItemFooter(i1, i2, i3, i4)
     return out
 end
 M.MultiSelectItemHeader = M.MultiSelectItemHeader  or function(i1, i2, i3)
@@ -6451,9 +6704,9 @@ M.RenderArrow = M.RenderArrow  or function(i1, i2, i3, i4, i5)
     local out = C.igRenderArrow(i1, i2, i3, i4, i5)
     return out
 end
-M.RenderArrowPointingAt = M.RenderArrowPointingAt  or function(i1, i2, i3, i4, i5)
+M.RenderArrowEx = M.RenderArrowEx  or function(i1, i2, i3, i4, i5, i6, i7, i8)
     jit.off(true)
-    local out = C.igRenderArrowPointingAt(i1, i2, i3, i4, i5)
+    local out = C.igRenderArrowEx(i1, i2, i3, i4, i5, i6, i7, i8)
     return out
 end
 M.RenderBullet = M.RenderBullet  or function(i1, i2, i3)
@@ -6471,11 +6724,11 @@ M.RenderColorComponentMarker = M.RenderColorComponentMarker  or function(i1, i2,
     local out = C.igRenderColorComponentMarker(i1, i2, i3)
     return out
 end
-M.RenderColorRectWithAlphaCheckerboard = M.RenderColorRectWithAlphaCheckerboard  or function(i1, i2, i3, i4, i5, i6, i7, i8)
+M.RenderColorRectWithAlphaCheckerboard = M.RenderColorRectWithAlphaCheckerboard  or function(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     jit.off(true)
-    if i7 == nil then i7 = 0.0 end
-    if i8 == nil then i8 = 0 end
-    local out = C.igRenderColorRectWithAlphaCheckerboard(i1, i2, i3, i4, i5, i6, i7, i8)
+    if i8 == nil then i8 = 0.0 end
+    if i9 == nil then i9 = 0 end
+    local out = C.igRenderColorRectWithAlphaCheckerboard(i1, i2, i3, i4, i5, i6, i7, i8, i9)
     return out
 end
 M.RenderDragDropTargetRectEx = M.RenderDragDropTargetRectEx  or function(i1, i2, i3)
@@ -6486,6 +6739,11 @@ end
 M.RenderDragDropTargetRectForItem = M.RenderDragDropTargetRectForItem  or function(i1)
     jit.off(true)
     local out = C.igRenderDragDropTargetRectForItem(i1)
+    return out
+end
+M.RenderDragDropTargetRectForViewport = M.RenderDragDropTargetRectForViewport  or function(i1, i2)
+    jit.off(true)
+    local out = C.igRenderDragDropTargetRectForViewport(i1, i2)
     return out
 end
 M.RenderFrame = M.RenderFrame  or function(i1, i2, i3, i4, i5)
@@ -6506,9 +6764,10 @@ M.RenderMouseCursor = M.RenderMouseCursor  or function(i1, i2, i3, i4, i5, i6)
     local out = C.igRenderMouseCursor(i1, i2, i3, i4, i5, i6)
     return out
 end
-M.RenderNavCursor = M.RenderNavCursor  or function(i1, i2, i3)
+M.RenderNavCursor = M.RenderNavCursor  or function(i1, i2, i3, i4)
     jit.off(true)
-    local out = C.igRenderNavCursor(i1, i2, i3)
+    if i4 == nil then i4 = -1.0 end
+    local out = C.igRenderNavCursor(i1, i2, i3, i4)
     return out
 end
 M.RenderRectFilledInRangeH = M.RenderRectFilledInRangeH  or function(i1, i2, i3, i4, i5, i6)
@@ -6668,11 +6927,6 @@ M.SetClipboardText = M.SetClipboardText  or function(i1)
     local out = C.igSetClipboardText(i1)
     return out
 end
-M.SetColorEditOptions = M.SetColorEditOptions  or function(i1)
-    jit.off(true)
-    local out = C.igSetColorEditOptions(i1)
-    return out
-end
 M.SetColumnOffset = M.SetColumnOffset  or function(i1, i2)
     jit.off(true)
     local out = C.igSetColumnOffset(i1, i2)
@@ -6729,11 +6983,6 @@ M.SetFocusID = M.SetFocusID  or function(i1, i2)
     local out = C.igSetFocusID(i1, i2)
     return out
 end
-M.SetFontRasterizerDensity = M.SetFontRasterizerDensity  or function(i1)
-    jit.off(true)
-    local out = C.igSetFontRasterizerDensity(i1)
-    return out
-end
 M.SetHoveredID = M.SetHoveredID  or function(i1)
     jit.off(true)
     local out = C.igSetHoveredID(i1)
@@ -6757,6 +7006,11 @@ end
 M.SetItemTooltip = M.SetItemTooltip  or function(i1, ...)
     jit.off(true)
     local out = C.igSetItemTooltip(i1, ...)
+    return out
+end
+M.SetItemTooltip0 = M.SetItemTooltip0  or function(i1)
+    jit.off(true)
+    local out = C.igSetItemTooltip0(i1)
     return out
 end
 M.SetKeyOwner = M.SetKeyOwner  or function(i1, i2, i3)
@@ -6869,6 +7123,11 @@ M.SetNextWindowBgAlpha = M.SetNextWindowBgAlpha  or function(i1)
     local out = C.igSetNextWindowBgAlpha(i1)
     return out
 end
+M.SetNextWindowChildFlags = M.SetNextWindowChildFlags  or function(i1, i2)
+    jit.off(true)
+    local out = C.igSetNextWindowChildFlags(i1, i2)
+    return out
+end
 M.SetNextWindowCollapsed = M.SetNextWindowCollapsed  or function(i1, i2)
     jit.off(true)
     if i2 == nil then i2 = 0 end
@@ -6878,6 +7137,11 @@ end
 M.SetNextWindowContentSize = M.SetNextWindowContentSize  or function(i1)
     jit.off(true)
     local out = C.igSetNextWindowContentSize(i1)
+    return out
+end
+M.SetNextWindowFlags = M.SetNextWindowFlags  or function(i1, i2)
+    jit.off(true)
+    local out = C.igSetNextWindowFlags(i1, i2)
     return out
 end
 M.SetNextWindowFocus = M.SetNextWindowFocus  or function()
@@ -6911,6 +7175,11 @@ end
 M.SetNextWindowSizeConstraints = M.SetNextWindowSizeConstraints  or function(i1, i2, i3, i4)
     jit.off(true)
     local out = C.igSetNextWindowSizeConstraints(i1, i2, i3, i4)
+    return out
+end
+M.SetPixelDensity = M.SetPixelDensity  or function(i1)
+    jit.off(true)
+    local out = C.igSetPixelDensity(i1)
     return out
 end
 M.SetScrollFromPosX_Float = M.SetScrollFromPosX_Float  or function(i1, i2)
@@ -6985,6 +7254,11 @@ end
 M.SetTooltip = M.SetTooltip  or function(i1, ...)
     jit.off(true)
     local out = C.igSetTooltip(i1, ...)
+    return out
+end
+M.SetTooltip0 = M.SetTooltip0  or function(i1)
+    jit.off(true)
+    local out = C.igSetTooltip0(i1)
     return out
 end
 M.SetWindowClipRectBeforeSetChannel = M.SetWindowClipRectBeforeSetChannel  or function(i1, i2)
@@ -7322,6 +7596,11 @@ M.TabBarGetTabOrder = M.TabBarGetTabOrder  or function(i1, i2)
     local out = C.igTabBarGetTabOrder(i1, i2)
     return out
 end
+M.TabBarGetTabPos = M.TabBarGetTabPos  or function(i1, i2)
+    jit.off(true)
+    local out = C.igTabBarGetTabPos(i1, i2)
+    return out
+end
 M.TabBarProcessReorder = M.TabBarProcessReorder  or function(i1)
     jit.off(true)
     local out = C.igTabBarProcessReorder(i1)
@@ -7383,6 +7662,11 @@ M.TabItemEx = M.TabItemEx  or function(i1, i2, i3, i4, i5)
     local out = C.igTabItemEx(i1, i2, i3, i4, i5)
     return out
 end
+M.TabItemIsContentsAppearing = M.TabItemIsContentsAppearing  or function()
+    jit.off(true)
+    local out = C.igTabItemIsContentsAppearing()
+    return out
+end
 M.TabItemLabelAndCloseButton = M.TabItemLabelAndCloseButton  or function(i1, i2, i3, i4, i5, i6, i7, i8, i9, i10)
     jit.off(true)
     local out = C.igTabItemLabelAndCloseButton(i1, i2, i3, i4, i5, i6, i7, i8, i9, i10)
@@ -7408,9 +7692,9 @@ M.TableApplyExternalUnclipRect = M.TableApplyExternalUnclipRect  or function(i1,
     local out = C.igTableApplyExternalUnclipRect(i1, i2)
     return out
 end
-M.TableBeginApplyRequests = M.TableBeginApplyRequests  or function(i1)
+M.TableApplyQueuedRequests = M.TableApplyQueuedRequests  or function(i1)
     jit.off(true)
-    local out = C.igTableBeginApplyRequests(i1)
+    local out = C.igTableApplyQueuedRequests(i1)
     return out
 end
 M.TableBeginCell = M.TableBeginCell  or function(i1, i2)
@@ -7591,9 +7875,24 @@ M.TableHeadersRow = M.TableHeadersRow  or function()
     local out = C.igTableHeadersRow()
     return out
 end
+M.TableInitColumnDefaults = M.TableInitColumnDefaults  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igTableInitColumnDefaults(i1, i2, i3)
+    return out
+end
 M.TableLoadSettings = M.TableLoadSettings  or function(i1)
     jit.off(true)
     local out = C.igTableLoadSettings(i1)
+    return out
+end
+M.TableLoadSettingsForColumn = M.TableLoadSettingsForColumn  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igTableLoadSettingsForColumn(i1, i2, i3)
+    return out
+end
+M.TableLoadSettingsForColumns = M.TableLoadSettingsForColumns  or function(i1)
+    jit.off(true)
+    local out = C.igTableLoadSettingsForColumns(i1)
     return out
 end
 M.TableMergeDrawChannels = M.TableMergeDrawChannels  or function(i1)
@@ -7642,6 +7941,11 @@ end
 M.TableQueueSetColumnDisplayOrder = M.TableQueueSetColumnDisplayOrder  or function(i1, i2, i3)
     jit.off(true)
     local out = C.igTableQueueSetColumnDisplayOrder(i1, i2, i3)
+    return out
+end
+M.TableReconcileColumns = M.TableReconcileColumns  or function(i1)
+    jit.off(true)
+    local out = C.igTableReconcileColumns(i1)
     return out
 end
 M.TableRemove = M.TableRemove  or function(i1)
@@ -7794,9 +8098,19 @@ M.Text = M.Text  or function(i1, ...)
     local out = C.igText(i1, ...)
     return out
 end
+M.Text0 = M.Text0  or function(i1)
+    jit.off(true)
+    local out = C.igText0(i1)
+    return out
+end
 M.TextAligned = M.TextAligned  or function(i1, i2, i3, ...)
     jit.off(true)
     local out = C.igTextAligned(i1, i2, i3, ...)
+    return out
+end
+M.TextAligned0 = M.TextAligned0  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igTextAligned0(i1, i2, i3)
     return out
 end
 M.TextColored = M.TextColored  or function(i1, i2, ...)
@@ -7804,9 +8118,19 @@ M.TextColored = M.TextColored  or function(i1, i2, ...)
     local out = C.igTextColored(i1, i2, ...)
     return out
 end
+M.TextColored0 = M.TextColored0  or function(i1, i2)
+    jit.off(true)
+    local out = C.igTextColored0(i1, i2)
+    return out
+end
 M.TextDisabled = M.TextDisabled  or function(i1, ...)
     jit.off(true)
     local out = C.igTextDisabled(i1, ...)
+    return out
+end
+M.TextDisabled0 = M.TextDisabled0  or function(i1)
+    jit.off(true)
+    local out = C.igTextDisabled0(i1)
     return out
 end
 M.TextEx = M.TextEx  or function(i1, i2, i3)
@@ -7835,6 +8159,11 @@ M.TextWrapped = M.TextWrapped  or function(i1, ...)
     local out = C.igTextWrapped(i1, ...)
     return out
 end
+M.TextWrapped0 = M.TextWrapped0  or function(i1)
+    jit.off(true)
+    local out = C.igTextWrapped0(i1)
+    return out
+end
 M.TreeNode_Str = M.TreeNode_Str  or function(i1)
     jit.off(true)
     local out = C.igTreeNode_Str(i1)
@@ -7848,6 +8177,16 @@ end
 M.TreeNode_Ptr = M.TreeNode_Ptr  or function(i1, i2, ...)
     jit.off(true)
     local out = C.igTreeNode_Ptr(i1, i2, ...)
+    return out
+end
+M.TreeNode_StrStr0 = M.TreeNode_StrStr0  or function(i1, i2)
+    jit.off(true)
+    local out = C.igTreeNode_StrStr0(i1, i2)
+    return out
+end
+M.TreeNode_Ptr0 = M.TreeNode_Ptr0  or function(i1, i2)
+    jit.off(true)
+    local out = C.igTreeNode_Ptr0(i1, i2)
     return out
 end
 M.TreeNodeBehavior = M.TreeNodeBehavior  or function(i1, i2, i3, i4)
@@ -7881,9 +8220,20 @@ M.TreeNodeEx_Ptr = M.TreeNodeEx_Ptr  or function(i1, i2, i3, ...)
     local out = C.igTreeNodeEx_Ptr(i1, i2, i3, ...)
     return out
 end
-M.TreeNodeGetOpen = M.TreeNodeGetOpen  or function(i1)
+M.TreeNodeEx_StrStr0 = M.TreeNodeEx_StrStr0  or function(i1, i2, i3)
     jit.off(true)
-    local out = C.igTreeNodeGetOpen(i1)
+    local out = C.igTreeNodeEx_StrStr0(i1, i2, i3)
+    return out
+end
+M.TreeNodeEx_Ptr0 = M.TreeNodeEx_Ptr0  or function(i1, i2, i3)
+    jit.off(true)
+    local out = C.igTreeNodeEx_Ptr0(i1, i2, i3)
+    return out
+end
+M.TreeNodeGetOpen = M.TreeNodeGetOpen  or function(i1, i2)
+    jit.off(true)
+    if i2 == nil then i2 = 0 end
+    local out = C.igTreeNodeGetOpen(i1, i2)
     return out
 end
 M.TreeNodeSetOpen = M.TreeNodeSetOpen  or function(i1, i2)

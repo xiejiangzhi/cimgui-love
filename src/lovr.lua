@@ -500,7 +500,7 @@ function Context:_DrawImpl(pass, tf, opts)
   local idata_ptr = ffi.cast('ImDrawIdx*', self.mesh_idata:getPointer())
   local cmd_lists_info = {}
   -- local draw_offset = 0
-  for i = 0, data.CmdListsCount - 1 do
+  for i = 0, data.CmdLists.Size - 1 do
     local cmd_list = data.CmdLists.Data[i]
     local vcount = cmd_list.VtxBuffer.Size
     local icount = cmd_list.IdxBuffer.Size
@@ -516,7 +516,7 @@ function Context:_DrawImpl(pass, tf, opts)
   self.mesh:setVertices(self.mesh_vdata)
   self.mesh:setIndices(self.mesh_idata, 'u16')
 
-  for i = 0, data.CmdListsCount - 1 do
+  for i = 0, data.CmdLists.Size - 1 do
     local cmd_list = data.CmdLists.Data[i]
     local list_info = cmd_lists_info[i + 1]
 

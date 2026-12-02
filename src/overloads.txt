@@ -5,6 +5,10 @@ ImColor
     ImColor_Int(int r,int g,int b,int a)
     ImColor_U32(ImU32 rgba)
 
+ImGuiPackedDate
+    ImGuiPackedDate_Nil()
+    ImGuiPackedDate_Int(int yyyymmdd)
+
 ImGuiPtrOrIndex
     ImGuiPtrOrIndex_Ptr(void* ptr)
     ImGuiPtrOrIndex_Int(int index)
@@ -18,10 +22,6 @@ ImGuiStyleMod
     ImGuiStyleMod_Int(ImGuiStyleVar idx,int v)
     ImGuiStyleMod_Float(ImGuiStyleVar idx,float v)
     ImGuiStyleMod_Vec2(ImGuiStyleVar idx,ImVec2_c v)
-
-ImGuiTextRange
-    ImGuiTextRange_Nil()
-    ImGuiTextRange_Str(const char* _b,const char* _e)
 
 ImRect
     ImRect_Nil()
@@ -114,6 +114,11 @@ ImAbs
     ImAbs_Float(float x)
     ImAbs_double(double x)
 
+ImClamp
+    ImClamp_Int(int v,int mn,int mx)
+    ImClamp_Float(float v,float mn,float mx)
+    ImClamp_Vec2(const ImVec2_c v,const ImVec2_c mn,const ImVec2_c mx)
+
 ImFloor
     ImFloor_Float(float f)
     ImFloor_Vec2(const ImVec2_c v)
@@ -135,9 +140,27 @@ ImLog
     ImLog_Float(float x)
     ImLog_double(double x)
 
+ImMax
+    ImMax_Int(int lhs,int rhs)
+    ImMax_Float(float lhs,float rhs)
+    ImMax_Vec2(const ImVec2_c lhs,const ImVec2_c rhs)
+
+ImMin
+    ImMin_Int(int lhs,int rhs)
+    ImMin_Float(float lhs,float rhs)
+    ImMin_Vec2(const ImVec2_c lhs,const ImVec2_c rhs)
+
+ImMod
+    ImMod_Float(float a,float b)
+    ImMod_double(double a,double b)
+
 ImPow
     ImPow_Float(float x,float y)
     ImPow_double(double x,double y)
+
+ImRoundSigned
+    ImRoundSigned_Float(float f)
+    ImRoundSigned_Vec2(const ImVec2_c v)
 
 ImRsqrt
     ImRsqrt_Float(float x)
@@ -305,10 +328,18 @@ TreeNode
     TreeNode_StrStr(const char* str_id,const char* fmt,...)
     TreeNode_Ptr(const void* ptr_id,const char* fmt,...)
 
+TreeNode0
+    TreeNode_StrStr0(const char* str_id,const char* fmt)
+    TreeNode_Ptr0(const void* ptr_id,const char* fmt)
+
 TreeNodeEx
     TreeNodeEx_Str(const char* label,ImGuiTreeNodeFlags flags)
     TreeNodeEx_StrStr(const char* str_id,ImGuiTreeNodeFlags flags,const char* fmt,...)
     TreeNodeEx_Ptr(const void* ptr_id,ImGuiTreeNodeFlags flags,const char* fmt,...)
+
+TreeNodeEx0
+    TreeNodeEx_StrStr0(const char* str_id,ImGuiTreeNodeFlags flags,const char* fmt)
+    TreeNodeEx_Ptr0(const void* ptr_id,ImGuiTreeNodeFlags flags,const char* fmt)
 
 TreePush
     TreePush_Str(const char* str_id)

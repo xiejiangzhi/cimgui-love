@@ -293,7 +293,7 @@ function L.RenderDrawLists()
         end
     end
 
-    for i = 0, data.CmdListsCount - 1 do
+    for i = 0, data.CmdLists.Size - 1 do
         local cmd_list = data.CmdLists.Data[i]
 
         local vertexcount = cmd_list.VtxBuffer.Size

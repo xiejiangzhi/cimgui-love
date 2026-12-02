@@ -212,7 +212,7 @@ function lovr.focus(focused)
 end
 
 function lovr.quit()
-  ui_2d:Destroy()
   ui_3d1:Destroy()
   ui_3d2:Destroy()
+  ui_2d:Destroy() -- master context must be destory last
 end
